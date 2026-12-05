@@ -91,11 +91,14 @@ void autonomous(void) {
   //e13_one_absolute();
   //p13_one_abolute();
 
-  //e14_multiple_absolute();
-  //p14_multiple_absolute();
+  //e14_one_absolute_reverse();
+  //p14_one_absolute_reverse
 
-  //e15_multiple_absolute_and_object();
-  //p15_multiple_absolute_and_object();
+  //e15_multiple_absolute();
+  //p15_multiple_absolute();
+
+  //e16_multiple_absolute_and_object();
+  //p16_multiple_absolute_and_object();
 
 }
 

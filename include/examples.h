@@ -2,7 +2,6 @@
 #define EXAMPLES_H
 
 
-/* Delete this line for the next part
 void e1_motor_directions() {
   // Spin each motor to see if orientation and port is correct
   for (auto leftMotor : robot.LEFT_MOTORS) {
@@ -19,7 +18,6 @@ void e1_motor_directions() {
 }
 
 
-/* Delete this line for the next part
 void e2_drive_and_stop() {
   // Test out individual robot control functions
   robot.drive(30, 30);
@@ -46,7 +44,6 @@ void p2_drive_and_stop() {
 }
 
 
-/* Delete this line for the next part
 void e3_time_based_motion() {
   // Time-based drive straight and turn in place
   robot.timeStraight(2, forward);
@@ -62,7 +59,6 @@ void p3_time_based_motion() {
 }
 
 
-/* Delete this line for the next part
 void e4_sensor_based_motion() {
   // Sensor-based drive straight and turn in place
   robot.encoderStraight(10);
@@ -79,7 +75,6 @@ void p4_sensor_based_motion() {
 }
 
 
-/* Delete this line for the next part
 void e5_state_estimation() {
   // Drive while keeping track of our current pose
   robot.encoderStraight(10);
@@ -95,7 +90,6 @@ void p5_state_estimation() {
 }
 
 
-/* Delete this line for the next part
 void e6_pid_based_turn() {
   // PID-based turning
   // Test with high speed and high precision
@@ -113,7 +107,6 @@ void p6_pid_based_turn() {
 }
 
 
-/* Delete this line for the next part
 void e7_pid_based_straight() {
   // PID-based drive straight
   // Test with high speed and high precision
@@ -133,7 +126,6 @@ void p7_pid_based_straight() {
 }
 
 
-/* Delete this line for the next part
 void e8_time_speed_control() {
   // Max speed and acceleration control with time-based motions
   robot.setAcceleration(2);
@@ -151,7 +143,6 @@ void p8_time_speed_control() {
 }
 
 
-/* Delete this line for the next part
 void e9_sensor_speed_control() {
   // Max speed and acceleration control with sensor-based motions
   robot.setAcceleration(2);
@@ -170,7 +161,6 @@ void p9_sensor_speed_control() {
 }
 
 
-/* Delete this line for the next part
 void e10_pid_speed_control() {
   // Max speed and acceleration control with PID-based motions
   robot.setAcceleration(5);
@@ -192,7 +182,6 @@ void p10_pid_speed_control() {
 }
 
 
-/* Delete this line for the next part
 void e11_front_based_turn() {
   // Front-mounted distance sensor-based turn
   robot.setAcceleration(5);
@@ -207,7 +196,6 @@ void p11_front_based_turn() {
 }
 
 
-/* Delete this line for the next part
 void e12_front_based_straight() {
   // Front-mounted distance sensor-based straight
   robot.setAcceleration(5);
@@ -226,7 +214,6 @@ void p12_front_based_straight() {
 }
 
 
-/* Delete this line for the next part
 void e13_one_absolute() {
   // Drive to an absolute pose
   robot.setStraightAccuracy(0.5);
@@ -243,9 +230,24 @@ void p13_one_abolute() {
   // Use driveTo to drive to an absolute pose starting from (0, 0, 0)
 }
 
+void e14_one_absolute_reverse() {
+  // Drive to an absolute pose in reverse
+  robot.setStraightAccuracy(0.5);
+  robot.setTurnAccuracy(0.5);
+  robot.setStraightPID(10, 0.05, 0.05);
+  robot.setAngularPID(3, 0.02, 0.02);
+  robot.setTurnPID(0.5, 0.01, 0.01);
 
-/* Delete this line for the next part
-void e14_multiple_absolute() {
+  robot.driveTo(-10, 20, -90, reverse);
+  robot.printPose();
+}
+
+void p14_one_abolute_reverse() {
+  // Use driveTo to drive to an absolute pose in reverse starting from (0, 0, 0)
+}
+
+
+void e15_multiple_absolute() {
   // Drive to multiple absolute poses
   // Set the absolute starting pose
   robot.currentX = 0;
@@ -263,13 +265,12 @@ void e14_multiple_absolute() {
   robot.printPose();
 }
 
-void p14_multiple_absolute() {
+void p15_multiple_absolute() {
   // Use driveTo to drive from the bottom to left, top, right, and bottom of the field
 }
 
 
-/* Delete this line for the next part
-void e15_multiple_absolute_and_object() {
+void e16_multiple_absolute_and_object() {
   // Drive to multiple absolute poses and then drive straight to an object
   robot.currentX = 0;
   robot.currentY = -48;
@@ -287,11 +288,10 @@ void e15_multiple_absolute_and_object() {
   robot.printPose();
 }
 
-void p15_multiple_absolute_and_object() {
+void p16_multiple_absolute_and_object() {
   // Drive to any goal on the field facing 0, 90, 180, or -90 degrees,
   // and then drive so that the front of the robot is within a couple inches of the goal
 }
 
 
-/* Do not delete this comment */
 #endif

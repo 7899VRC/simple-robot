@@ -545,18 +545,24 @@ class Robot : public RobotParams {
     //////////////////////////////////////////////////
 
     // Drive to an absolute target with a turn, straight, and turn
-    void driveTo(float x, float y, float deg) {
+    void driveTo(float x, float y, float deg, directionType direction = forward) {
       // Calculate angle from current angle to target pose
-      float firstAngle = normalizeAngle(toDegrees(atan2(y - this->currentY, x - this->currentX)) - this->currentDeg);
-      pidTurn(firstAngle);
+      float firstAngle = toDegrees(atan2(y - this->currentY, x - this->currentX)) - this->currentDeg;
+      if (direction == reverse) {
+        firstAngle = firstAngle + 180;
+      }
+      pidTurn(normalizeAngle(firstAngle));
 
       // Calculate distance from current pose to target pose
       float distance = sqrt(pow(x - this->currentX, 2) + pow(y - this->currentY, 2));
+      if (direction == reverse) {
+        distance = -distance;
+      }
       pidStraight(distance);
 
       // Calculate angle from current angle to target angle
-      float secondAngle = normalizeAngle(deg - this->currentDeg);
-      pidTurn(secondAngle);
+      float secondAngle = deg - this->currentDeg;
+      pidTurn(normalizeAngle(secondAngle));
     }
 };
 
